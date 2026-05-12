@@ -11,11 +11,10 @@ class GrafoWikipedia:
 
     def agregar_articulo(self, id_articulo, nombre):
         art = ArticuloWikipedia(id_articulo, nombre)
-        self.articulos.add(art)
+        self.articulos[id_articulo] = art
 
     def obtener_articulo(self, id_articulo): #Devuelve un Articulo (nodo)
-        pass
-        # TODO
+        return self.articulos.get(id_articulo)
 
     def agregar_enlace(self, id_origen, id_destino):
         origen = self.obtener_articulo(id_origen)
@@ -24,21 +23,22 @@ class GrafoWikipedia:
         destino.agregar_enlace_entrada(id_origen)
 
     def cantidad_articulos(self):
-        pass        
-        # TODO
+        return len(self.articulos)
 
     def cantidad_enlaces(self):
-        pass
-        # TODO
+        total = 0
+        for articulo in self.articulos.values():
+            total += len(articulo.enlaces_salida)
+        return total
 
     def top_por_grado_entrada(self, cantidad=10):
         lista = list(self.articulos.values())
-        #TODO
+        lista.sort(key=lambda art: art.grado_entrada(), reverse=True)
         return lista[:cantidad]
 
     def top_por_grado_salida(self, cantidad=10):
         lista = list(self.articulos.values())
-        #TODO
+        lista.sort(key=lambda art: art.grado_salida(), reverse=True)
         return lista[:cantidad]
 
     def resumen(self):
@@ -107,9 +107,8 @@ class GrafoWikipedia:
 
     def encontrar_camino_simple(self, id_origen, id_destino):
         """
-        TODO:
-        Mejorar esta búsqueda para encontrar caminos más interesantes.
-        Por ahora retorna un camino simple usando BFS.
+        Encuentra la ruta más corta entre dos artículos usando BFS.
+        Retorna una lista de IDs del camino más corto.
         """
         if id_origen not in self.articulos or id_destino not in self.articulos:
             return []
@@ -140,6 +139,21 @@ class GrafoWikipedia:
 
         camino.reverse()
         return camino
+    
+    def obtener_camino_con_nombres(self, id_origen, id_destino):
+        """
+        Encuentra la ruta más corta entre dos artículos y retorna los nombres.
+        Retorna una tupla (distancia, lista_nombres).
+        """
+        camino_ids = self.encontrar_camino_simple(id_origen, id_destino)
+        
+        if not camino_ids:
+            return None, []
+        
+        camino_nombres = [self.articulos[id_art].nombre for id_art in camino_ids]
+        distancia = len(camino_ids) - 1
+        
+        return distancia, camino_nombres
 
     def pagerank(self, iteraciones=20, damping=0.85):
         """
@@ -170,7 +184,7 @@ class GrafoWikipedia:
                 aporte = puntajes[id_articulo] / articulo.grado_salida()
 
                 for vecino in articulo.enlaces_salida:
-                    #TODO, COMPLETAR LA LINEA FALTANTE
+                    nuevos_puntajes[vecino] += aporte
 
             puntajes = nuevos_puntajes
 

@@ -53,6 +53,24 @@ class CargadorWikipedia:
     def cargar_grafo(self):
         grafo = GrafoWikipedia()
 
-        #TODO
+        # Cargar nombres de artículos y categorías
+        nombres_articulos = self.cargar_nombres_articulos()
+        nombres_categorias = self.cargar_nombres_categorias()
+        
+        # Agregar artículos al grafo
+        for id_articulo, nombre in nombres_articulos.items():
+            grafo.agregar_articulo(id_articulo, nombre)
+        
+        # Cargar enlaces del archivo wiki-topcats.mtx
+        ruta_enlaces = self.ruta_dataset / "wiki-topcats.mtx"
+        for fila, columna in self._leer_matriz_market(ruta_enlaces):
+            if fila in grafo.articulos and columna in grafo.articulos:
+                grafo.agregar_enlace(fila, columna)
+        
+        # Cargar categorías del archivo wiki-topcats_Categories.mtx
+        ruta_categorias = self.ruta_dataset / "wiki-topcats_Categories.mtx"
+        for id_articulo, id_categoria in self._leer_matriz_market(ruta_categorias):
+            if id_articulo in grafo.articulos and id_categoria in nombres_categorias:
+                grafo.articulos[id_articulo].agregar_categoria(nombres_categorias[id_categoria])
 
         return grafo

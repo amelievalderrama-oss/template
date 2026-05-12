@@ -18,12 +18,10 @@ class ArticuloWikipedia:
         self.enlaces_entrada.add(id_origen)
 
     def grado_salida(self):
-        pass
-        # TODO
+        return len(self.enlaces_salida)
 
     def grado_entrada(self):
-        pass
-        # TODO
+        return len(self.enlaces_entrada)
 
     def __str__(self):
         return f"{self.id_articulo} - {self.nombre}"

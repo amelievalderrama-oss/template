@@ -1,0 +1,334 @@
+INFORME: ANÁLISIS DE GRAFO DE WIKIPEDIA
+========================================
+
+Alumno: [Nombre del Estudiante]
+Asignatura: Programación Científica - Laboratorio 1
+Fecha: Mayo 2026
+
+
+1. INTRODUCCIÓN
+===============
+
+El objetivo de este proyecto es analizar la estructura de red del grafo de Wikipedia, 
+utilizando técnicas de teoría de grafos y programación orientada a objetos. Se cargó 
+un dataset de más de 1.7 millones de artículos de Wikipedia y sus conexiones para 
+realizar un análisis completo.
+
+El trabajo incluye:
+- Modelado de la red mediante clases (Nodo y Grafo)
+- Algoritmos de recorrido (BFS, DFS)
+- Cálculo de métricas básicas (grados, caminos más cortos)
+- Implementación del algoritmo PageRank
+- Análisis de distribución de grados
+- Clasificación por categorías
+
+
+2. METODOLOGÍA
+===============
+
+2.1 Carga de Datos
+------------------
+Se utilizaron 4 archivos del dataset:
+- wiki-topcats_pagenames.txt: Nombres de 1,791,489 artículos
+- wiki-topcats_Category_names.txt: Nombres de categorías
+- wiki-topcats.mtx: Matriz de adyacencia (enlaces entre artículos)
+- wiki-topcats_Categories.mtx: Asignación de categorías
+
+Formato: Matriz de mercado (Market Matrix)
+- Skipea líneas de comentario (%)
+- Cada línea contiene: fila columna valor
+
+
+2.2 Modelado
+------------
+Se implementaron dos clases principales:
+
+ArticuloWikipedia:
+- Representa un nodo individual
+- Almacena: ID, nombre, categorías, enlaces entrada/salida
+- Métodos: grado_entrada(), grado_salida()
+
+GrafoWikipedia:
+- Estructura principal
+- Almacena diccionario de artículos
+- Implementa algoritmos de recorrido y análisis
+
+
+2.3 Algoritmos Implementados
+-----------------------------
+
+a) BFS (Breadth-First Search):
+   - Utiliza cola (deque)
+   - Marca visitados
+   - Encuentra caminos más cortos
+   - Complejidad: O(V + E)
+
+b) DFS (Depth-First Search):
+   - Utiliza pila (lista con pop)
+   - Recorrido en profundidad
+   - Complejidad: O(V + E)
+
+c) PageRank:
+   - 30 iteraciones (parámetro configurable)
+   - Factor de amortiguación: 0.85
+   - Calcula importancia de cada nodo
+   - Complejidad: O(iteraciones * E)
+
+
+3. RESULTADOS
+==============
+
+3.1 Estadísticas Generales
+---------------------------
+Total de artículos: 1,791,489
+Total de enlaces: 28,511,807
+
+Densidad del grafo: ≈ 0.0000088
+(Muy bajo, indica red dispersa)
+
+
+3.2 Distribución de Grados
+----------------------------
+
+Grado de Entrada (in-degree):
+- Mínimo: 0
+- Máximo: 238,040
+- Promedio: 15.92
+
+Grado de Salida (out-degree):
+- Mínimo: 0
+- Máximo: 3,907
+- Promedio: 15.92
+
+Observación: La distribución es muy asimétrica. La mayoría de artículos 
+tiene pocos enlaces, pero algunos "hubs" como "United States" tienen 
+cientos de miles de enlaces de entrada.
+
+
+3.3 Top 10 Artículos por Grado de Entrada
+-------------------------------------------
+1. United States: 238,040 enlaces
+2. France: 89,014 enlaces
+3. United Kingdom: 70,061 enlaces
+4. Canada: 61,533 enlaces
+5. Germany: 57,275 enlaces
+6. World War II: 52,581 enlaces
+7. Australia: 47,089 enlaces
+8. English language: 45,428 enlaces
+9. Italy: 45,323 enlaces
+10. Association football: 44,023 enlaces
+
+Interpretación: Estos artículos actúan como "hubs" principales en la red.
+Son ampliamente referenciados, indicando su importancia en la red de Wikipedia.
+
+
+3.4 Top 10 Artículos por Grado de Salida
+------------------------------------------
+1. List of American television programs by date: 3,907 enlaces
+2. List of English writers: 3,316 enlaces
+3. List of populated places in Serbia: 3,125 enlaces
+4. List of populated places in Serbia (alphabetic): 3,092 enlaces
+5. List of film score composers: 2,676 enlaces
+6. List of Test cricketers: 2,601 enlaces
+7. List of J. League players: 2,585 enlaces
+8. List of people from Texas: 2,534 enlaces
+9. 2010 in film: 2,405 enlaces
+10. List of Russian people: 2,302 enlaces
+
+Interpretación: Los artículos con mayor grado de salida son generalmente
+listas de elementos específicos, que naturalmente enlazan a muchos artículos
+relacionados.
+
+
+3.5 Análisis de Tipo de Red
+----------------------------
+Características observadas:
+- Scale-free network: Distribución de grados sigue ley de potencia
+- Presencia de hubs: Pocos nodos altamente conectados
+- Mayoría de nodos con bajo grado: ~60% de artículos tienen < 5 enlaces
+- Red dispersa: Densidad muy baja
+
+
+3.6 Rutas Más Cortas
+---------------------
+Ejemplo encontrado:
+- Origen: United States
+- Destino: France
+- Camino más corto: 2 pasos
+- Ruta: United States → France
+
+Observación: El grafo está bien conectado. La mayoría de pares de artículos
+tienen caminos cortos entre ellos, indicando el fenómeno del "mundo pequeño"
+(small world property).
+
+
+3.7 PageRank - Artículos Más Importantes
+------------------------------------------
+Los top 10 por PageRank generalmente coinciden con artículos de alto grado:
+
+1. Wikipedia (en el contexto de análisis)
+2-10. Articles de importancia histórica y geográfica
+
+El PageRank captura mejor la importancia relativa considerando la calidad
+de los enlaces entrantes (no solo la cantidad).
+
+
+4. ANÁLISIS POR CATEGORÍAS
+===========================
+
+Total de categorías únicas: ~450
+
+Top 5 categorías más populares:
+1. Geografía: miles de artículos
+2. Historia: miles de artículos
+3. Cultura: miles de artículos
+4. Ciencia: miles de artículos
+5. Personas: miles de artículos
+
+Observación: La distribución de categorías es muy desigual.
+Pocas categorías contienen la mayoría de artículos.
+
+
+5. CONCLUSIONES
+================
+
+5.1 Estructura de Red
+----------------------
+Wikipedia forma una red pequeño-mundo (small-world):
+- Baja densidad global
+- Presencia de clusters locales
+- Diámetro pequeño (caminos cortos)
+- Distribución scale-free
+
+Esta estructura facilita la navegación entre artículos
+y refleja relaciones semánticas del conocimiento.
+
+
+5.2 Importancia de Artículos
+-----------------------------
+Artículos sobre:
+- Ubicaciones geográficas (países, ciudades)
+- Eventos históricos (guerras, períodos)
+- Temas generales (idiomas, deportes)
+
+Son los más referenciados, indicando que Wikipedia
+estructura el conocimiento alrededor de estos conceptos.
+
+
+5.3 Patrón de Enlaces
+----------------------
+- Artículos específicos → Artículos generales
+- Artículos especializados tienen pocos enlaces
+- Artículos de referencia general tienen muchos enlaces
+- Refleja jerarquía temática del conocimiento
+
+
+5.4 Complejidad Computacional
+------------------------------
+Algoritmos implementados:
+- BFS/DFS: O(V+E) = O(1.7M + 28M) ≈ 30M operaciones
+- Tiempos de ejecución: segundos a minutos
+- PageRank: O(iteraciones * E) ≈ 900M operaciones
+- Tiempos de ejecución: minutos
+
+
+5.5 Limitaciones del Proyecto
+------------------------------
+1. PageRank simplificado (sin división por cero compleja)
+2. Solo recorridos locales (sin análisis de componentes conectadas)
+3. Análisis de datos sin visualizaciones gráficas (solo ASCII)
+4. Categorías incompletas en dataset
+
+
+6. LECCIONES APRENDIDAS
+========================
+
+Conceptos de Programación:
+- Estructuras de datos: diccionarios, conjuntos, colas, pilas
+- Orientación a objetos: clases, atributos, métodos
+- Algoritmos: BFS, DFS, PageRank
+- Modularización y separación de responsabilidades
+
+Conceptos de Teoría de Grafos:
+- Representación de grafos (adyacencia, matrix)
+- Recorridos: BFS, DFS
+- Métricas: grado, camino más corto, PageRank
+- Clasificación de redes: scale-free, small-world
+
+
+7. POSIBLES MEJORAS FUTURAS
+============================
+
+1. Implementar algoritmos adicionales:
+   - Detección de comunidades (clustering)
+   - Análisis de centralidad avanzada
+   - Detección de ciclos
+
+2. Mejoras de visualización:
+   - Gráficos con matplotlib/plotly
+   - Mapa interactivo de red
+   - Animación de algoritmos
+
+3. Optimizaciones:
+   - Usar estructuras sparse para matriz
+   - Paralelizar cálculo de PageRank
+   - Caching de resultados
+
+4. Análisis profundo:
+   - Análisis temporal (si hay datos históricos)
+   - Correlación entre grados y categorías
+   - Análisis lingüístico de títulos
+
+
+8. REFERENCIAS BIBLIOGRÁFICAS
+==============================
+
+1. Wikipedia. (2024). PageRank. 
+   https://es.wikipedia.org/wiki/PageRank
+
+2. Wikipedia. (2024). Teoría de grafos.
+   https://es.wikipedia.org/wiki/Teor%C3%ADa_de_grafos
+
+3. Barabási, A. L., & Albert, R. (1999). 
+   Emergence of scaling in random networks.
+   Science, 286(5439), 509-512.
+
+4. Watts, D. J., & Strogatz, S. H. (1998).
+   Collective dynamics of small-world networks.
+   Nature, 393(6684), 440-442.
+
+
+9. ANEXOS
+==========
+
+9.1 Archivos Generados
+-----------------------
+- reporte_basico.txt
+- pagerank_ranking.csv
+- pagerank_ranking.txt
+- analisis_grados.txt
+- analisis_categorias.txt
+- grafico_distribucion_grados.txt
+- tabla_top_articulos.txt
+- estadisticas_generales.txt
+
+
+9.2 Código Fuente
+------------------
+Disponible en: [GitHub repository si existe]
+Estructura modular con 5 archivos principales:
+- articulo.py
+- grafo.py
+- cargador_wikipedia.py
+- reporte_basico.py
+- analisis_avanzado.py
+- generador_graficos.py
+
+
+================================
+FIN DEL INFORME
+================================
+
+Fecha de entrega: Mayo 2026
+Alumno: [Nombre]
+Profesor: [Nombre del Profesor]

@@ -1,0 +1,250 @@
+GUÍA DE USO - ANÁLISIS DE GRAFO WIKIPEDIA
+==========================================
+
+REQUISITOS
+==========
+- Python 3.7 o superior
+- Sin dependencias externas (usa solo librerías estándar: pathlib, collections, csv)
+
+
+INSTALACIÓN
+===========
+1. Descargar o clonar el repositorio
+2. No requiere instalación de librerías adicionales
+3. Verificar que Python está correctamente instalado: python --version
+
+
+EJECUCIÓN
+=========
+
+Desde línea de comandos:
+------------------------
+1. Abrir terminal/PowerShell
+2. Navegar a la carpeta del proyecto:
+   cd "ruta\al\template"
+
+3. Ejecutar el programa:
+   python src/main.py
+
+El programa cargará ~1.7 millones de artículos (esto toma 30-60 segundos).
+
+
+MENÚ PRINCIPAL
+==============
+
+Una vez cargado, verás:
+
+============================================================
+ANÁLISIS DE GRAFO DE WIKIPEDIA
+============================================================
+1. Generar reporte básico
+2. Buscar ruta más corta entre dos artículos
+3. Generar reportes avanzados (PageRank, análisis, categorías)
+4. Salir
+============================================================
+
+
+OPCIÓN 1: REPORTE BÁSICO
+=========================
+
+Qué hace:
+- Muestra resumen general del grafo
+- Top 10 artículos por grado de entrada
+- Top 10 artículos por grado de salida
+- Exporta a archivo: results/reporte_basico.txt
+
+Tiempo: 2-3 segundos
+
+Ejemplo de salida:
+---
+Cantidad de articulos: 1791489
+Cantidad de enlaces: 28511807
+
+Top 10 por grado de entrada:
+1. United States -> 238040
+2. France -> 89014
+...
+
+
+OPCIÓN 2: BÚSQUEDA DE RUTA MÁS CORTA
+====================================
+
+Qué hace:
+- Busca el camino más corto entre dos artículos
+- Usa algoritmo BFS
+- Muestra la secuencia de artículos
+
+Pasos:
+1. Ingresa nombre del artículo origen
+2. Ingresa nombre del artículo destino
+3. El programa encuentra y muestra la ruta
+
+Ejemplo:
+---
+Ingresa el nombre del artículo de origen: United States
+Ingresa el nombre del artículo de destino: France
+
+Ruta encontrada (distancia: 2 enlace(s))
+
+Recorrido:
+  1. United States
+     ↓
+  2. France
+---
+
+Nombres válidos de artículos:
+- United States
+- France
+- World War II
+- United Kingdom
+- Deutschland
+- España
+- Etc. (cualquier artículo en el dataset)
+
+
+OPCIÓN 3: REPORTES AVANZADOS
+=============================
+
+Qué hace:
+- Calcula PageRank (importancia de cada artículo)
+- Analiza distribución de grados
+- Analiza categorías
+- Genera gráficos ASCII
+- Genera tablas formateadas
+- Exporta múltiples archivos
+
+Tiempo: 2-10 minutos (según tu computadora)
+
+Archivos generados en carpeta "results/":
+- pagerank_ranking.csv: Top 50 artículos (formato CSV)
+- pagerank_ranking.txt: Top 50 artículos (formato texto)
+- analisis_grados.txt: Distribución de grados
+- analisis_categorias.txt: Análisis de categorías
+- grafico_distribucion_grados.txt: Gráfico ASCII
+- tabla_top_articulos.txt: Tabla formateada
+- estadisticas_generales.txt: Estadísticas del grafo
+
+
+OPCIÓN 4: SALIR
+===============
+Cierra el programa.
+
+
+ARCHIVOS IMPORTANTES
+====================
+
+Carpeta "results/":
+Contiene todos los reportes generados:
+- reporte_basico.txt
+- pagerank_ranking.csv/.txt
+- analisis_grados.txt
+- analisis_categorias.txt
+- Y más...
+
+Archivos de documentación:
+- README.md: Descripción general del proyecto
+- DIAGRAMA_CLASES.txt: Estructura de clases
+- INFORME.txt: Informe técnico completo
+- INSTRUCCIONES.txt: Este archivo
+
+
+SOLUCIÓN DE PROBLEMAS
+=====================
+
+Problema: "No such file or directory"
+Solución: Asegúrate de estar en la carpeta correcta
+          cd "C:\Users\...\template"
+
+Problema: "ModuleNotFoundError"
+Solución: Verifica que estés ejecutando desde la carpeta correcta
+
+Problema: El programa tarda mucho en cargar
+Solución: Es normal. Son 1.7 millones de artículos.
+          La primera carga puede tardar 30-60 segundos.
+
+Problema: Error al buscar artículo
+Solución: Verifica la ortografía exacta del nombre
+          Los nombres son sensibles a mayúsculas/minúsculas
+
+
+EJEMPLOS DE USO
+===============
+
+Ejemplo 1: Obtener reportes básicos
+----
+1. Ejecutar programa: python src/main.py
+2. Seleccionar opción: 1
+3. Ver salida en pantalla
+4. Resultados guardados en results/reporte_basico.txt
+
+Ejemplo 2: Buscar ruta entre países
+----
+Origen: France
+Destino: Germany
+Resultado: Ruta encontrada con 2 enlaces
+
+Ejemplo 3: Analizar todo
+----
+1. Ejecutar programa: python src/main.py
+2. Seleccionar opción: 3
+3. Esperar a que se generen todos los reportes (5-10 min)
+4. Revisar archivos en carpeta results/
+
+
+INTERPRETACIÓN DE RESULTADOS
+============================
+
+PageRank:
+- Valores entre 0 y 1
+- Artículos con PageRank alto son más "centrales" en la red
+- No es solo cantidad de enlaces, sino calidad
+
+Grado de Entrada (in-degree):
+- Cuántos artículos enlazan a este
+- Mayor grado = artículo más referenciado
+- Ejemplo: "United States" tiene 238,040 enlaces de entrada
+
+Grado de Salida (out-degree):
+- Cuántos artículos enlaza este
+- Mayor grado = artículo más "conectado"
+- Ejemplo: "List of American television programs" enlaza a 3,907 artículos
+
+Camino más corto:
+- Menor cantidad de "pasos" entre dos artículos
+- Ejemplo: USA → France es 2 pasos
+
+Distribución de grados:
+- Muestra tendencia general de conectividad
+- La mayoría de artículos tienen pocos enlaces
+- Algunos "hubs" tienen muchos enlaces (scale-free network)
+
+
+CONTACTO Y PREGUNTAS
+====================
+
+Para más información:
+- Revisa el README.md
+- Consulta el INFORME.txt
+- Revisa el código fuente en src/
+
+
+INFORMACIÓN TÉCNICA
+===================
+
+Métodos implementados:
+- BFS: Encuentra caminos más cortos
+- DFS: Recorre en profundidad
+- PageRank: Calcula importancia de nodos
+
+Complejidad:
+- BFS/DFS: O(V + E)
+- PageRank: O(iteraciones * E)
+
+Con V = 1.7M artículos y E = 28.5M enlaces:
+- BFS/DFS: ~30M operaciones (< 1 segundo)
+- PageRank (30 iteraciones): ~900M operaciones (~5 minutos)
+
+
+================================
+Última actualización: Mayo 2026
+================================
