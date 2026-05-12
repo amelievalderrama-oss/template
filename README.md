@@ -2,122 +2,75 @@
 
 ## Descripción
 
-Este proyecto realiza un análisis completo de la red de artículos de Wikipedia. Se carga un conjunto de datos de más de 1.7 millones de artículos y sus conexiones (enlaces), permitiendo estudiar:
+Este proyecto carga y analiza un grafo de Wikipedia con más de 1.7 millones de artículos.
+Se usan algoritmos de teoría de grafos para estudiar:
 
-- Estructura del grafo (cantidad de nodos y aristas)
-- Distribución de grados (entrada y salida)
-- Artículos más importantes usando PageRank
-- Relaciones entre artículos (búsqueda de caminos más cortos)
-- Clasificación por categorías
-- Análisis estadístico completo
+- Grado de entrada y salida de los artículos
+- Caminos más cortos entre artículos
+- PageRank para encontrar la importancia de los nodos
+- Análisis por categorías
+- Reportes en texto y tablas simples
 
-## Estructura del Proyecto
+## Ejecución
 
-```
-template/
-├── src/
-│   ├── main.py                          # Menú principal interactivo
-│   ├── loaders/
-│   │   ├── __init__.py
-│   │   └── cargador_wikipedia.py       # Carga datos del dataset
-│   ├── modelos/
-│   │   ├── __init__.py
-│   │   ├── articulo.py                 # Clase ArticuloWikipedia
-│   │   └── grafo.py                    # Clase GrafoWikipedia
-│   └── utilidades/
-│       ├── __init__.py
-│       ├── reporte_basico.py           # Genera reportes básicos
-│       ├── analisis_avanzado.py        # Análisis complejos
-│       └── generador_graficos.py       # Genera gráficos y tablas
-├── dataset/
-│   ├── wiki-topcats_pagenames.txt      # Nombres de artículos
-│   ├── wiki-topcats_Category_names.txt # Nombres de categorías
-│   ├── wiki-topcats.mtx                # Matriz de enlaces
-│   └── wiki-topcats_Categories.mtx     # Matriz de categorías
-├── results/                             # Carpeta de resultados
-└── README.md                            # Este archivo
-```
+1. Abrir PowerShell o terminal
+2. Ir a la carpeta del proyecto:
+   ```powershell
+   cd "c:\Users\amean\OneDrive - alumnos.ucn.cl\Escritorio\template"
+   ```
+3. Ejecutar:
+   ```powershell
+   python src/main.py
+   ```
 
-## Clases Principales
+## Menú disponible
 
-### ArticuloWikipedia
-Representa un artículo individual de Wikipedia.
+Al ejecutar el programa, se muestra un menú con estas opciones:
 
-**Atributos:**
-- `id_articulo`: ID único del artículo
-- `nombre`: Nombre del artículo
-- `categorias`: Conjunto de categorías a las que pertenece
-- `enlaces_salida`: IDs de artículos a los que enlaza
-- `enlaces_entrada`: IDs de artículos que enlazan a este
-
-**Métodos:**
-- `grado_salida()`: Retorna cantidad de enlaces que salen
-- `grado_entrada()`: Retorna cantidad de enlaces que entran
-
-### GrafoWikipedia
-Representa el grafo completo de Wikipedia.
-
-**Atributos:**
-- `articulos`: Diccionario de artículos (ID -> ArticuloWikipedia)
-
-**Métodos principales:**
-- `cargar_grafo()`: Carga los datos del dataset
-- `obtener_articulo(id)`: Obtiene un artículo por ID
-- `cantidad_articulos()`: Retorna el número total de artículos
-- `cantidad_enlaces()`: Retorna el número total de enlaces
-- `top_por_grado_entrada(cantidad)`: Retorna los N artículos con más enlaces de entrada
-- `top_por_grado_salida(cantidad)`: Retorna los N artículos con más enlaces de salida
-- `bfs(id_inicio)`: Recorrido en amplitud desde un artículo
-- `dfs(id_inicio)`: Recorrido en profundidad desde un artículo
-- `encontrar_camino_simple(id_origen, id_destino)`: Encuentra el camino más corto (BFS)
-- `pagerank(iteraciones, damping)`: Calcula el ranking de importancia
-
-## Instalación
-
-### Requisitos
-- Python 3.7+
-- Sin dependencias externas (solo librerías estándar)
-
-### Pasos
-1. Clonar o descargar el repositorio
-2. Navegar a la carpeta del proyecto
-3. Ejecutar: `python src/main.py`
-
-## Uso
-
-### Menú Principal
-
-Al ejecutar el programa, verás un menú con 4 opciones:
-
-```
 1. Generar reporte básico
-   - Muestra estadísticas generales del grafo
-   - Top 10 artículos por grado de entrada
-   - Top 10 artículos por grado de salida
-   - Exporta resultados a archivo
-
 2. Buscar ruta más corta entre dos artículos
-   - Ingresa dos nombres de artículos
-   - El programa encuentra el camino más corto usando BFS
-   - Muestra la secuencia de artículos
-
 3. Generar reportes avanzados
-   - PageRank (ranking de importancia)
-   - Análisis de distribución de grados
-   - Análisis de categorías
-   - Gráficos y tablas estadísticas
-
 4. Salir
-```
 
-### Ejemplo de búsqueda de camino más corto
+## Qué hace cada opción
 
-```
-Ingresa el nombre del artículo de origen: United States
-Ingresa el nombre del artículo de destino: France
+- **Reporte básico**: imprime el resumen del grafo y escribe `results/reporte_basico.txt`
+- **Ruta más corta**: pide dos artículos y usa BFS para encontrar el camino
+- **Reportes avanzados**: genera PageRank, análisis de grados, categorías y tablas
 
-Ruta encontrada (distancia: 2 enlace(s))
-Recorrido:
+## Archivos importantes
+
+- `src/main.py`: programa principal
+- `src/loaders/cargador_wikipedia.py`: carga datos desde `dataset/`
+- `src/modelos/articulo.py`: clase ArticuloWikipedia
+- `src/modelos/grafo.py`: clase GrafoWikipedia y algoritmos
+- `src/utilidades/reporte_basico.py`: reporte simple
+- `src/utilidades/analisis_avanzado.py`: reportes completos
+- `src/utilidades/generador_graficos.py`: gráficos ASCII y tablas
+- `README.md`: este archivo
+- `INFORME.txt`: informe técnico
+- `DIAGRAMA_CLASES.txt`: diagrama de clases textual
+- `INSTRUCCIONES.txt`: guía de uso paso a paso
+
+## Notas sobre GitHub
+
+El repositorio ya está subido a:
+
+https://github.com/amelievalderrama-oss/template
+
+La carpeta `results/` y los archivos del dataset están en `.gitignore`,
+por lo que no se suben automáticamente los datos grandes ni los reportes.
+
+## Recomendación
+
+- Si quieres usar el proyecto, ejecuta `python src/main.py`
+- Si buscas el camino más corto, escribe el nombre exacto del artículo
+- Si quieres ver resultados completos, abre los archivos en `results/`
+
+## Contacto
+
+Proyecto realizado por Amelie Valderrama.
+
   1. United States
      ↓
   2. France
